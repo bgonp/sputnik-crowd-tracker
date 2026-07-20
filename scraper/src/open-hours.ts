@@ -39,7 +39,7 @@ const VENUE_SCHEDULES: Record<string, VenueSchedule> = {
   },
   "las rozas": {
     weekday: { openMin: hm(7), closeMin: hm(23) },
-    saturday: { openMin: hm(9), closeMin: hm(22) },
+    saturday: { openMin: hm(8), closeMin: hm(22) },
     sunday: { openMin: hm(8), closeMin: hm(21) },
   },
   legazpi: {
@@ -55,7 +55,7 @@ const VENUE_SCHEDULES: Record<string, VenueSchedule> = {
   guindalera: {
     weekday: { openMin: hm(7), closeMin: hm(23) },
     saturday: { openMin: hm(9), closeMin: hm(22) },
-    sunday: { openMin: hm(9), closeMin: hm(21) },
+    sunday: { openMin: hm(9), closeMin: hm(22) },
   },
   berango: {
     weekday: { openMin: hm(10), closeMin: hm(22) },
