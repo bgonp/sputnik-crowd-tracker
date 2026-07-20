@@ -50,9 +50,15 @@ describe("isVenueOpenAt", () => {
     // Saturday: Alcobendas closes 21:00, Las Rozas closes 22:00.
     expect(isVenueOpenAt("Alcobendas Principal", at(6, 21, 30))).toBe(false);
     expect(isVenueOpenAt("Las Rozas Principal", at(6, 21, 30))).toBe(true);
+    // Saturday: Las Rozas opens 08:00, Alcobendas opens 09:00.
+    expect(isVenueOpenAt("Las Rozas Principal", at(6, 8, 0))).toBe(true);
+    expect(isVenueOpenAt("Alcobendas Principal", at(6, 8, 0))).toBe(false);
     // Sunday: Las Rozas opens 08:00, Alcobendas opens 09:00.
     expect(isVenueOpenAt("Las Rozas Principal", at(0, 8, 0))).toBe(true);
     expect(isVenueOpenAt("Alcobendas Principal", at(0, 8, 0))).toBe(false);
+    // Sunday: Guindalera closes 22:00 (later than other Madrid venues).
+    expect(isVenueOpenAt("Guindalera Principal", at(0, 21, 30))).toBe(true);
+    expect(isVenueOpenAt("Guindalera Principal", at(0, 22, 0))).toBe(false);
   });
 
   it("uses Berango's later weekday opening", () => {
@@ -77,8 +83,9 @@ describe("anyVenueOpenAt", () => {
     expect(anyVenueOpenAt(at(1, 23, 0))).toBe(false); // all closed at 23:00
   });
 
-  it("is false on a Sunday after the 21:00 closings", () => {
-    expect(anyVenueOpenAt(at(0, 21, 30))).toBe(false);
+  it("is true on a Sunday while Guindalera is still open, false after 22:00", () => {
+    expect(anyVenueOpenAt(at(0, 21, 30))).toBe(true); // Guindalera closes 22:00 on Sunday
+    expect(anyVenueOpenAt(at(0, 22, 0))).toBe(false); // all closed at 22:00
   });
 });
 
